@@ -72,18 +72,21 @@
   .sname{width:200px;color:#33544d;font-weight:bold;overflow:hidden;white-space:nowrap;}
   .sp{color:#9ab5ae;overflow:hidden;white-space:nowrap;}
   .sop{width:90px;text-align:center;}
-  .sadd{display:inline-block;padding:3px 14px;border-radius:6px;background:#4a8578;color:#fff;cursor:pointer;vertical-align:middle;}
+  .sadd{display:inline-block;padding:3px 14px;border-radius:6px;background:#4a8578;color:#fff;cursor:pointer;vertical-align:middle;white-space:nowrap;}
   .sadd:hover{background:#45806f;}
-  .added{display:inline-block;padding:3px 14px;color:#b8c9c4;vertical-align:middle;}
+  .added{display:inline-block;padding:3px 14px;color:#b8c9c4;vertical-align:middle;white-space:nowrap;}
   .go{background:#56b7a8;}
   .go:hover{background:#45a596;}
   .off{background:#ef8d80;}
   .off:hover{background:#e2796c;}
   tr.dragging td{opacity:.4;}
   tr.hover td{background:#e6f5f1 !important;border-top:2px dashed #6cc0b4;}
+  html{overflow:hidden;}
   body{overflow:hidden;}
-  #list{overflow:hidden;padding-right:10px;position:relative;}
-  #inner{padding-bottom:16px;}
+  #topwrap{padding:0 12px;}
+  #headbar{padding:0 12px;}
+  #list{overflow-y:auto;overflow-x:hidden;padding:0 0 0 12px;position:relative;-ms-overflow-style:none;scrollbar-face-color:#c9d6d2;scrollbar-track-color:#f2f7f5;scrollbar-arrow-color:#8aa8a1;scrollbar-shadow-color:#f2f7f5;scrollbar-3dlight-color:#f2f7f5;scrollbar-darkshadow-color:#f2f7f5;scrollbar-highlight-color:#f2f7f5;}
+  #inner{padding:0 12px 16px 0;}
   body{position:relative;}
   #sctrack{position:absolute;right:2px;width:8px;border-radius:4px;background:#eef2f1;visibility:hidden;}
   #scthumb{position:absolute;left:0;width:8px;border-radius:4px;background:#7d8c89;cursor:pointer;}
@@ -179,13 +182,39 @@
   body.sk-blue .sadd{background:#4a7ab5;}
   body.sk-blue #sctrack{background:#e5edf6;}
   body.sk-blue #scthumb{background:#7d93b0;}
+  /* ===== 清理弹层（跟皮肤） ===== */
+  .lm-card{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:420px;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(30,60,55,.35);padding:22px 26px;font-family:'Microsoft YaHei',sans-serif;}
+  .lm-title{font-size:16px;font-weight:bold;color:#2f5d54;margin:0 0 6px;}
+  .lm-sub{font-size:13px;color:#6b8f87;margin:0 0 18px;}
+  .lm-btn1,.lm-btn2{display:inline-block;margin:0 8px;padding:10px 26px;border-radius:10px;font-size:15px;cursor:pointer;}
+  .lm-btn1{background:#4a8578;color:#fff;}
+  .lm-btn2{background:#eef4ff;border:1px solid #7aa7d9;color:#3a6ea5;}
+  .lm-cancel{font-size:12px;color:#9ab5ae;cursor:pointer;text-decoration:underline;}
+  body.sk-night .lm-card{background:#1e2725;box-shadow:0 8px 30px rgba(0,0,0,.5);}
+  body.sk-night .lm-title{color:#8fc0b4;}
+  body.sk-night .lm-sub{color:#7d968f;}
+  body.sk-night .lm-btn1{background:#3f7a6d;}
+  body.sk-night .lm-btn2{background:#202b28;border-color:#35453f;color:#8fc0b4;}
+  body.sk-night .lm-cancel{color:#6d807b;}
+  body.sk-warm .lm-card{background:#fffaf3;box-shadow:0 8px 30px rgba(120,80,40,.25);}
+  body.sk-warm .lm-title{color:#a0622d;}
+  body.sk-warm .lm-sub{color:#b39a80;}
+  body.sk-warm .lm-btn1{background:#c07a3a;}
+  body.sk-warm .lm-btn2{background:#fbf4ea;border-color:#e8d8c2;color:#a0622d;}
+  body.sk-warm .lm-cancel{color:#b9a189;}
+  body.sk-blue .lm-card{background:#fbfdff;box-shadow:0 8px 30px rgba(50,80,120,.25);}
+  body.sk-blue .lm-title{color:#3a6ea8;}
+  body.sk-blue .lm-sub{color:#8aa0b8;}
+  body.sk-blue .lm-btn1{background:#4a7ab5;}
+  body.sk-blue .lm-btn2{background:#e8f0fa;border-color:#d5e0ee;color:#3a6ea8;}
+  body.sk-blue .lm-cancel{color:#93a8c0;}
 </style>
 <script>
 function resDir() {
   var p = decodeURIComponent(location.pathname);
   if (p.charAt(0) === '/') p = p.substring(1);
-  p = p.replace(/\//g, '\\');
-  return p.substring(0, p.lastIndexOf('\\') + 1);
+  p = p.replace(/\//g, '\\\\');
+  return p.substring(0, p.lastIndexOf('\\\\') + 1);
 }
 var RES = resDir();
 var items = [
@@ -254,7 +283,7 @@ function rowHtml(it) {
   return '<tr class="row" id="row' + idx + '" onmousedown="down(event,' + idx + ')" onmouseenter="enter(' + idx + ')">' +
           '<td class="ctr"><span class="star' + (isFav ? ' on' : '') + '" title="收藏/取消收藏" onclick="toggleFav(\'' + it.id + '\')">' + (isFav ? '★' : '☆') + '</span></td>' +
           '<td><img src="' + it.ico + '">' + it.n + '</td>' +
-          '<td class="desc" title="' + it.d + '">' + it.d + '</td>' +
+          '<td class="desc" title="双击编辑简介" ondblclick="editItemDesc(this,\'' + it.id + '\')">' + itemDesc(it) + '</td>' +
           '<td>' + stt + '</td>' +
           '<td>' + btns +
           (it.grp === 'x' ? '<span class="rst" title="还原到启动项" onclick="restoreTo(\'' + it.id + '\')">↩</span>'
@@ -672,6 +701,212 @@ function moveCat(c, dir) {
   render();
 }
 
+var PROTF = RES + 'protect.txt';
+var leanSel = {};
+var protectMap = null;
+var leanSortKey = 'mem'; var leanSortDir = -1;
+var leanViewRows = [];
+function leanCmpStr(a, b) { return a < b ? -1 : (a > b ? 1 : 0); }
+function leanArrow(k) { if (leanSortKey !== k) return ''; return leanSortDir > 0 ? ' ▲' : ' ▼'; }
+function leanSortBy(k) { if (leanSortKey === k) leanSortDir = -leanSortDir; else { leanSortKey = k; leanSortDir = (k === 'name' || k === 'desc') ? 1 : -1; } render(); }
+var BACKEND = { 'cmd':1, 'conhost':1, 'powershell':1, 'wscript':1, 'pwsh':1 };
+function leanTr(r) {
+  var key = r.name.toLowerCase();
+  var ctl, tag;
+  if (r.system) { ctl = ''; tag = '<span style="color:#e74c3c;cursor:default;" title="系统进程，不可选">🔒</span>'; }
+  else if (r.protected) { ctl = ''; tag = '<span style="color:#e74c3c;cursor:pointer;" title="点击解锁" onclick="leanCancelOne(\'' + r.base + '\')">🔒</span>'; }
+  else { ctl = '<input type="checkbox" ' + (leanSel[key] ? 'checked' : '') + ' onclick="leanToggle(\'' + key + '\')">'; tag = '<span style="color:#ffffff;text-shadow:0 0 2px #9fb5af;cursor:pointer;" title="点击加锁" onclick="leanAddOne(\'' + r.base + '\')">🔓</span>'; }
+  return '<tr><td>' + ctl + '</td><td title="' + r.cmd + '">' + r.name + '</td><td>' + r.memMb + ' MB</td><td class="desc" title="双击编辑简介" ondblclick="editProcDesc(this,\'' + r.base + '\')" style="color:#6b8f87;">' + procDesc(r.base) + '</td><td class="desc" title="' + (r.ct || '未知') + '">' + (r.ctS || '未知') + '</td><td>' + tag + '</td></tr>';
+}
+
+function baseName(n) { return n.toLowerCase().replace(/\.exe$/, ''); }
+function loadProtect() {
+  if (protectMap) return protectMap;
+  protectMap = {};
+  try {
+    var fso = new ActiveXObject('Scripting.FileSystemObject');
+    if (fso.FileExists(PROTF)) {
+      var f = fso.OpenTextFile(PROTF, 1, false, -1);
+      var txt = f.ReadAll(); f.Close();
+      var ls = txt.split('\n');
+      for (var i = 0; i < ls.length; i++) {
+        var s = ls[i].replace(/\r/g, '').replace(/^\s+|\s+$/g, '');
+        if (!s) continue;
+        var hard = false;
+        if (s.charAt(0) === '*') { hard = true; s = s.substring(1); }
+        protectMap[s.toLowerCase()] = hard;
+      }
+    }
+  } catch (e) {}
+  return protectMap;
+}
+function saveProtect() {
+  try {
+    var fso = new ActiveXObject('Scripting.FileSystemObject');
+    var f = fso.CreateTextFile(PROTF, true, true);
+    for (var k in protectMap) f.WriteLine((protectMap[k] ? '*' : '') + k);
+    f.Close();
+  } catch (e) {}
+}
+var PROC_DESC = { 'strata':'本地大模型推理引擎','strata-vision':'模型视觉组件','svchost':'Windows 服务宿主','dwm':'桌面窗口管理器','explorer':'资源管理器','msedge':'Edge 浏览器','msedgewebview2':'WebView2 组件','weixin':'微信','wechatappex':'微信组件','qqpcrtp':'腾讯电脑管家实时防护','qqpctray':'腾讯电脑管家托盘','mspcmanagerservice':'腾讯电脑管家服务','deepseek harness':'DeepSeek Harness 本助手','memory compression':'系统内存压缩','secure system':'Windows 安全系统','system':'系统空闲/内核','system process':'系统进程','registry':'注册表进程','smss':'会话管理器','csrss':'客户端服务子系统','wininit':'Windows 初始化','services':'服务控制','lsass':'本地安全授权','winlogon':'Windows 登录','fontdrvhost':'字体驱动宿主','runtimebroker':'运行时代理','conhost':'微软 Windows 控制台窗口宿主(每个控制台程序配一个)','mshta':'HTA 宿主','python':'Python 运行时','powershell':'PowerShell','aria2':'aria2 下载','aria2c':'aria2 下载','bitcomet_x64':'比特彗星','idman':'IDM 下载器','presentmon':'帧率监控','nahimic3':'Nahimic 音频','nahimicsvc32':'Nahimic 音频服务','systemsettings':'系统设置','useroobebroker':'OOBE 代理','crossdeviceservice':'跨设备服务','astar-cleanproxy':'Astar 代理','openconsole':'控制台','crashpad_handler':'崩溃收集','igcc':'Intel 组件','identity_helper':'Intel 组件','ipf_helper':'Intel 组件','aggregatorhost':'Windows 聚合宿主','applicationframehost':'Windows 应用框架宿主','astar':'Astar 主程序','audiodg':'Windows 音频服务','bitcomettoastsnotifier':'比特彗星提示组件','cmd':'命令提示符','crossdeviceresume':'跨设备恢复服务','ctfmon':'文本服务/输入法加载','igcctray':'Intel 显卡控制托盘','intelaudioservice':'Intel 音频服务','intelcphdcpsvc':'Intel 内容保护服务','ipf_uf':'Intel 组件(ipf)','ipfsvc':'Intel 组件服务(ipf)','jhi_service':'Intel 管理组件服务','lsaiso':'Windows 隔离凭据进程','ngciso':'Windows Hello 隔离进程','microsoftstartfeedprovider':'Windows 开始屏幕馈送','monitorhud':'硬件监控 HUD','nahimicapo4volume':'Nahimic 音频组件','nahimicnotifsys':'Nahimic 通知组件','nahimicservice':'Nahimic 音频服务','nahimicsvc64':'Nahimic 音频服务','node':'Node.js 运行时','nvcontainer':'NVIDIA 容器服务','nvdisplay.container':'NVIDIA 显示服务','oneapp.igcc.winservice':'Intel 显卡服务组件','rtkauduservice64':'Realtek 音频服务','rtkbtmanserv':'Realtek 蓝牙服务','searchhost':'Windows 搜索宿主','securityhealthservice':'Windows 安全中心通知','shellhost':'Windows 外壳宿主','sihost':'Windows 外壳基础宿主','snipaste':'Snipaste 截图','soundtrack':'Soundtrack 音乐工具','spoolsv':'打印后台服务','startmenuexperiencehost':'Windows 开始菜单进程','system idle process':'系统空闲进程','taskhostw':'Windows 任务宿主','textinputhost':'Windows 文本输入宿主','unsecapp':'WMI 回调接收器','wetype_renderer':'微信键盘渲染','wetype_server':'微信键盘服务','wetype_service':'微信键盘服务','wetype_update':'微信键盘更新','widgetboard':'Windows 小组件板','widgetservice':'Windows 小组件服务','windowsterminal':'Windows 终端','wmiprvse':'WMI 提供程序宿主','wmiregistrationservice':'WMI 注册服务','wscript':'Windows 脚本宿主','wslservice':'WSL 服务','wudfhost':'用户模式驱动框架宿主','软件菜单':'软件菜单(本工具)','smartscreen':'Windows SmartScreen 安全评估','dllhost':'COM/DLL 宿主进程(系统)','hkeyosdsvis':'Hotkey OSD 热键屏显进程','hkeyuserps':'Hotkey OSD 用户态组件','minihomepagepro':'腾讯电脑管家迷你首页/推广组件','net-core':'Astar(astarVPN) 核心网络组件','qmbsrv':'腾讯电脑管家安全服务','updatesvc':'ONLYOFFICE 更新服务' };
+var procDescMap = null; var itemDescMap = null;
+function loadDescMap(file) {
+  var m = {};
+  try {
+    var fso = new ActiveXObject('Scripting.FileSystemObject');
+    if (fso.FileExists(file)) {
+      var f = fso.OpenTextFile(file, 1, false, -1);
+      var txt = f.ReadAll(); f.Close();
+      var ls = txt.split('\n');
+      for (var i = 0; i < ls.length; i++) {
+        var s = ls[i].replace(/\r/g, '');
+        if (!s) continue;
+        var p = s.indexOf('|||');
+        if (p < 0) continue;
+        m[s.substring(0, p)] = s.substring(p + 3);
+      }
+    }
+  } catch (e) {}
+  return m;
+}
+function saveDescMap(file, m) {
+  try {
+    var fso = new ActiveXObject('Scripting.FileSystemObject');
+    var f = fso.CreateTextFile(file, true, true);
+    for (var k in m) f.WriteLine(k + '|||' + m[k]);
+    f.Close();
+  } catch (e) {}
+}
+function procDesc(b) { if (!procDescMap) procDescMap = loadDescMap(RES + 'proc_desc.txt'); return procDescMap[b] || PROC_DESC[b] || ''; }
+function saveProcDesc(b, v) { if (!procDescMap) procDescMap = loadDescMap(RES + 'proc_desc.txt'); procDescMap[b] = v; saveDescMap(RES + 'proc_desc.txt', procDescMap); }
+function itemDesc(it) { if (!itemDescMap) itemDescMap = loadDescMap(RES + 'item_desc.txt'); return (itemDescMap[it.id] !== undefined ? itemDescMap[it.id] : it.d); }
+function saveItemDesc(id, v) { if (!itemDescMap) itemDescMap = loadDescMap(RES + 'item_desc.txt'); itemDescMap[id] = v; saveDescMap(RES + 'item_desc.txt', itemDescMap); }
+function itemById(id) { for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i]; return null; }
+function editProcDesc(td, b) {
+  var cur = procDesc(b);
+  td.innerHTML = '<input type="text" value="' + cur.replace(/"/g, '&quot;') + '" style="width:95%;" onblur="saveProcDescBlur(\'' + b + '\', this)">';
+  td.firstChild.focus();
+}
+function saveProcDescBlur(b, inp) { saveProcDesc(b, inp.value); render(); }
+function editItemDesc(td, id) {
+  var it = itemById(id); if (!it) return;
+  var cur = itemDesc(it);
+  td.innerHTML = '<input type="text" value="' + cur.replace(/"/g, '&quot;') + '" style="width:95%;" onblur="saveItemDescBlur(\'' + id + '\', this)">';
+  td.firstChild.focus();
+}
+function saveItemDescBlur(id, inp) { saveItemDesc(id, inp.value); render(); }
+
+var undoStack = [];
+function pushUndo() { var c = {}; for (var k in protectMap) c[k] = protectMap[k]; undoStack.push(c); if (undoStack.length > 15) undoStack.shift(); }
+function leanUndo() { if (!undoStack.length) { alert('没有可撤销的步骤（只有加锁/解锁能撤，杀进程撤不回）。'); return; } protectMap = undoStack.pop(); saveProtect(); render(); }
+function readLeanRows() {
+  var pm = loadProtect();
+  var byName = {}; var order = [];
+  try {
+    var fso = new ActiveXObject('Scripting.FileSystemObject');
+    if (!fso.FileExists(WATCH_CSV)) return [];
+    var f = fso.OpenTextFile(WATCH_CSV, 1, false, -1);
+    var txt = f.ReadAll(); f.Close();
+    var lines = txt.split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i]; if (!ln) continue;
+      var parts = ln.split('|||');
+      if (parts.length < 2) continue;
+      var nm = parts[0]; if (!nm) continue;
+      var cmd = parts[1] || '';
+      var mem = parts.length > 2 ? (parseInt(parts[2], 10) || 0) : 0;
+      var path = parts.length > 3 ? (parts[3] || '') : '';
+      var ct = parts.length > 4 ? (parts[4] || '') : '';
+      var key = nm.toLowerCase();
+      if (!byName[key]) { byName[key] = { name: nm, cmd: cmd, mem: 0, path: path, ct: '' }; order.push(key); }
+      byName[key].mem += mem;
+      if (ct && (!byName[key].ct || ct < byName[key].ct)) byName[key].ct = ct;
+    }
+  } catch (e) { return []; }
+  var rows = [];
+  for (var j = 0; j < order.length; j++) {
+    var r = byName[order[j]];
+    r.memMb = Math.round(r.mem / 1048576);
+    r.ctS = r.ct ? r.ct.substring(5, 10) + ' ' + r.ct.substring(11, 19) : '';
+    var base = baseName(r.name);
+    r.base = base;
+    var has = pm[base];
+    r.hardlock = (has === true);
+    r.protected = (has === true || has === false);
+    var pw = (r.path || '').toLowerCase();
+    r.system = r.hardlock || pw.indexOf('c:\\windows\\') === 0 || (pw === '' && has !== false);
+    rows.push(r);
+  }
+  rows.sort(function (a, b) { return b.memMb - a.memMb; });
+  return rows;
+}
+function leanToggle(k) { leanSel[k] = !leanSel[k]; render(); }
+function leanToggleAll(el) {
+  var all = el.checked;
+  for (var i = 0; i < leanViewRows.length; i++) {
+    var r = leanViewRows[i];
+    if (r.system || BACKEND[r.base] || r.protected) continue;
+    if (all) leanSel[r.name.toLowerCase()] = true; else delete leanSel[r.name.toLowerCase()];
+  }
+  render();
+}
+function leanSelectAll() {
+  var rows = readLeanRows();
+  for (var i = 0; i < rows.length; i++) if (!rows[i].system && !rows[i].protected && !BACKEND[rows[i].base]) leanSel[rows[i].name.toLowerCase()] = true;
+  render();
+}
+function leanClearSel() { leanSel = {}; render(); }
+function leanCheckedNames() {
+  var rows = readLeanRows(); var out = [];
+  for (var i = 0; i < rows.length; i++) {
+    var k = rows[i].name.toLowerCase();
+    if (leanSel[k]) out.push(rows[i].name);
+  }
+  return out;
+}
+var leanCleanNames = [];
+function leanClean() {
+  var names = leanCheckedNames();
+  if (!names.length) { alert('没选中任何可清理的进程。'); return; }
+  leanCleanNames = names;
+  document.getElementById('leanMask').style.display = 'block';
+}
+function leanCleanDo(mode) {
+  document.getElementById('leanMask').style.display = 'none';
+  var names = leanCleanNames; leanCleanNames = [];
+  var sh = new ActiveXObject('WScript.Shell');
+  if (mode === 'fast') {
+    for (var i = 0; i < names.length; i++) { try { sh.Run('taskkill /F /IM "' + names[i] + '"', 0, false); } catch (e) {} }
+  } else {
+    for (var j = 0; j < names.length; j++) {
+      if (!confirm('是否确定结束进程：' + names[j] + ' ？')) continue;
+      try { sh.Run('taskkill /F /IM "' + names[j] + '"', 0, false); } catch (e) {}
+    }
+  }
+  leanSel = {}; render();
+}
+function leanCleanCancel() { document.getElementById('leanMask').style.display = 'none'; leanCleanNames = []; }
+function leanUnlockAll() {
+  if (!confirm('将解除除系统硬锁外的全部保护（含误加的）。继续?')) return;
+  var pm = loadProtect(); var np = {};
+  for (var k in pm) if (pm[k] === true) np[k] = true;
+  protectMap = np; saveProtect(); render();
+}
+function leanAddProtect() {
+  var names = leanCheckedNames(); if (!names.length) { alert('先勾选要保护的进程。'); return; }
+  if (!confirm('将对选中的 ' + names.length + ' 个进程加保护。继续?')) return;
+  var pm = loadProtect(); pushUndo();
+  for (var i = 0; i < names.length; i++) pm[baseName(names[i])] = false;
+  saveProtect(); leanSel = {}; render();
+}
+function leanAddOne(k) { var pm = loadProtect(); pushUndo(); pm[k] = false; saveProtect(); render(); }
+function leanCancelOne(k) {
+  var pm = loadProtect();
+  if (pm[k] === true) return;
+  pushUndo();
+  delete pm[k]; saveProtect(); render();
+}
+
 function render() {
   var i, j;
   var html = '';
@@ -681,28 +916,37 @@ function render() {
   var stb = readScanStatus();
   var runb = stb.split('|')[0] === 'running';
   var stxt = scanStateText(stb);
-  document.getElementById('tabsbar').innerHTML = '<div class="tabs"><span class="tab' + (view === 'm' ? ' on' : '') + '" onclick="setView(\'m\')">启动项</span>' +
+  document.getElementById('tabsbar').innerHTML = '<div class="tabs"><span style="float:right;">' +
+          '<select id="drvsel" class="drvsel" onchange="lastDrv=this.value"><option value="All"' + (lastDrv === 'All' ? ' selected' : '') + '>全盘</option><option value="C"' + (lastDrv === 'C' ? ' selected' : '') + '>C:</option><option value="D"' + (lastDrv === 'D' ? ' selected' : '') + '>D:</option><option value="E"' + (lastDrv === 'E' ? ' selected' : '') + '>E:</option></select>' +
+          '<select id="sortsel" class="drvsel" onchange="setSort(this.value)"><option value="d"' + (sortMode === 'd' ? ' selected' : '') + '>拖拽顺序</option><option value="r"' + (sortMode === 'r' ? ' selected' : '') + '>在跑优先</option><option value="s"' + (sortMode === 's' ? ' selected' : '') + '>未跑优先</option></select>' +
+          '<select id="skinsel" class="drvsel" onchange="setSkin(this.value)"><option value="m"' + (curSkin === 'm' ? ' selected' : '') + '>薄荷绿</option><option value="night"' + (curSkin === 'night' ? ' selected' : '') + '>暗夜黑</option><option value="warm"' + (curSkin === 'warm' ? ' selected' : '') + '>暖阳</option><option value="blue"' + (curSkin === 'blue' ? ' selected' : '') + '>雾蓝</option></select>' +
+          '<span id="scanstate" class="scanstate">' + stxt + '</span>' +
+          '<span id="scanbtn" onclick="startScan()" style="display:inline-block;margin-left:10px;padding:5px 14px;border-radius:8px;font-size:13px;' + (runb ? 'background:#ececec;border:1px solid #bbb;color:#999;cursor:default;' : 'background:#eef4ff;border:1px solid #7aa7d9;color:#3a6ea5;cursor:pointer;') + '">' + (runb ? '扫描中' : '开始扫描') + '</span></span>' +
+          '<span class="tab' + (view === 'm' ? ' on' : '') + '" onclick="setView(\'m\')">启动项</span>' +
           '<span class="tab' + (view === 'x' ? ' on' : '') + '" onclick="setView(\'x\')">工具盒（' + xc + '）</span>' +
           '<span class="tab' + (view === 'scan' ? ' on' : '') + '" onclick="setView(\'scan\')">扫描结果</span>' +
-          '<select id="drvsel" class="drvsel" onchange="lastDrv=this.value"><option value="All"' + (lastDrv === 'All' ? ' selected' : '') + '>全盘</option><option value="C"' + (lastDrv === 'C' ? ' selected' : '') + '>C:</option><option value="D"' + (lastDrv === 'D' ? ' selected' : '') + '>D:</option><option value="E"' + (lastDrv === 'E' ? ' selected' : '') + '>E:</option></select>' +
-          '<span class="tab' + (runb ? ' tabdis' : '') + '" id="scanbtn" onclick="startScan()">' + (runb ? '扫描中' : '开始扫描') + '</span>' +
-          '<span id="scanstate" class="scanstate">' + stxt + '</span>' +
-          '<select id="sortsel" class="drvsel" onchange="setSort(this.value)"><option value="d"' + (sortMode === 'd' ? ' selected' : '') + '>拖拽顺序</option><option value="r"' + (sortMode === 'r' ? ' selected' : '') + '>在跑优先</option><option value="s"' + (sortMode === 's' ? ' selected' : '') + '>未跑优先</option></select>' +
-          '<select id="skinsel" class="drvsel" onchange="setSkin(this.value)"><option value="m"' + (curSkin === 'm' ? ' selected' : '') + '>薄荷绿</option><option value="night"' + (curSkin === 'night' ? ' selected' : '') + '>暗夜黑</option><option value="warm"' + (curSkin === 'warm' ? ' selected' : '') + '>暖阳</option><option value="blue"' + (curSkin === 'blue' ? ' selected' : '') + '>雾蓝</option></select></div>';
+          '<span class="tab' + (view === 'lean' ? ' on' : '') + '" onclick="setView(\'lean\')">清理工具</span></div>';
+  document.getElementById('headbar').innerHTML = '';
 
   if (view === 'scan') {
     document.getElementById('headbar').innerHTML = '';
     var st = readScanStatus();
     var run = st.split('|')[0] === 'running';
     var srows = run ? [] : readScanResults();
+    var total = srows.length;
+    if (kw) { var fl = []; for (var fi = 0; fi < srows.length; fi++) { if (srows[fi].toLowerCase().indexOf(kw) >= 0) fl.push(srows[fi]); } srows = fl; }
     html += '<div class="scanbox">';
     if (run) html += '<div class="shint">正在扫描，请稍候…（全盘扫描约 1~3 分钟，完成后自动出现列表）</div>';
-    else if (!srows.length) html += '<div class="shint">还没扫描。选盘符 → 点「扫描入库」。</div>';
+    else if (!total) html += '<div class="shint">还没扫描。选盘符 → 点「扫描入库」。</div>';
+    else if (kw && !srows.length) html += '<div class="shint">搜索「' + kw + '」没命中任何扫描结果（共 ' + total + ' 条）。</div>';
     else {
       var dur = st.split('|')[2];
-      html += '<div class="shint">扫描完成，共 ' + srows.length + ' 条' + (dur ? '，耗时 ' + fmtDur(parseInt(dur, 10)) : '') + '，点右侧「加入」进菜单。</div>';
+      html += '<div class="shint">' + (kw ? '搜索「' + kw + '」命中 ' + srows.length + ' 条（共 ' + total + ' 条）' : '扫描完成，共 ' + srows.length + ' 条' + (dur ? '，耗时 ' + fmtDur(parseInt(dur, 10)) : '')) + '，点右侧「加入」进菜单。</div>';
     }
-    html += '<table class="stable">';
+    var scolg = '<colgroup><col style="width:200px"><col><col style="width:90px"></colgroup>';
+    var shead = '<tr class="head"><th>名称</th><th>路径</th><th>操作</th></tr>';
+    document.getElementById('headbar').innerHTML = '<table class="stable" style="table-layout:fixed;width:100%;">' + scolg + shead + '</table>';
+    html += '<table class="stable" style="table-layout:fixed;width:100%;">' + scolg;
     for (var s = 0; s < srows.length; s++) {
       var p = srows[s];
       var nm = p.substring(p.lastIndexOf('\\') + 1);
@@ -713,6 +957,46 @@ function render() {
     }
     html += '</table></div>';
     document.getElementById('inner').innerHTML = html;
+    fitList();
+    return;
+  }
+
+  if (view === 'lean') {
+    document.getElementById('headbar').innerHTML = '';
+    var lrows = readLeanRows();
+    if (kw) { var lf = []; for (var lj = 0; lj < lrows.length; lj++) { var lr = lrows[lj]; if ((lr.name + ' ' + procDesc(lr.base)).toLowerCase().indexOf(kw) >= 0) lf.push(lr); } lrows = lf; }
+    var dir = leanSortDir;
+    if (leanSortKey === 'name') lrows.sort(function (x, y) { return dir * leanCmpStr(x.name.toLowerCase(), y.name.toLowerCase()); });
+    else if (leanSortKey === 'mem') lrows.sort(function (x, y) { return dir * (x.memMb - y.memMb); });
+    else if (leanSortKey === 'desc') lrows.sort(function (x, y) { return dir * leanCmpStr(procDesc(x.base), procDesc(y.base)); });
+    else if (leanSortKey === 'prot') lrows.sort(function (x, y) { var rx = x.system ? 2 : (x.protected ? 1 : 0); var ry = y.system ? 2 : (y.protected ? 1 : 0); return dir * (rx - ry); });
+    else if (leanSortKey === 'start') lrows.sort(function (x, y) { return dir * leanCmpStr(x.ct || '9999', y.ct || '9999'); });
+    leanViewRows = lrows;
+    var selKeys = [];
+    for (var si = 0; si < lrows.length; si++) if (!lrows[si].system && !BACKEND[lrows[si].base] && !lrows[si].protected) selKeys.push(lrows[si].name.toLowerCase());
+    var allSel = selKeys.length > 0;
+    for (var sj = 0; sj < selKeys.length; sj++) if (!leanSel[selKeys[sj]]) { allSel = false; break; }
+    var headTr = '<tr class="head"><th style="width:26px"><input type="checkbox" onclick="leanToggleAll(this)"' + (allSel ? ' checked' : '') + '></th><th style="cursor:pointer;" onclick="leanSortBy(\'name\')">进程' + leanArrow('name') + '</th><th style="width:90px;cursor:pointer;" onclick="leanSortBy(\'mem\')">内存' + leanArrow('mem') + '</th><th style="width:150px;cursor:pointer;" onclick="leanSortBy(\'desc\')">简介' + leanArrow('desc') + '</th><th style="width:125px;cursor:pointer;" onclick="leanSortBy(\'start\')">启动时间' + leanArrow('start') + '</th><th style="width:60px;cursor:pointer;" onclick="leanSortBy(\'prot\')">保护' + leanArrow('prot') + '</th></tr>';
+    var colg = '<colgroup><col style="width:26px"><col><col style="width:90px"><col style="width:150px"><col style="width:125px"><col style="width:60px"></colgroup>';
+    var normals = [], backs = [];
+    for (var li = 0; li < lrows.length; li++) { (BACKEND[lrows[li].base] ? backs : normals).push(lrows[li]); }
+    document.getElementById('headbar').innerHTML =
+      '<div class="tabs" style="margin:0 0 8px;">' +
+      '<span class="tab" onclick="leanUndo()">撤销上一步</span>' +
+      '<span class="tab" style="background:#fdecea;border:1px solid #e74c3c;color:#c0392b;" onclick="leanClean()">一键清理</span>' +
+      '<span class="tab" onclick="leanAddProtect()">加保护(选中)</span>' +
+      '<span class="tab" onclick="leanUnlockAll()">解除全部(非系统)</span></div>' +
+      '<div class="shint" style="margin:0 0 8px;">在跑进程 ' + lrows.length + ' 个（按内存降序）。带「锁」=保护中、不可清；勾选非保护进程后可一键清理/加保护。</div>' +
+      '<table class="stable" style="table-layout:fixed;width:100%;">' + colg + headTr + '</table>';
+    var lh = '<div class="panel">';
+    lh += '<table class="stable" style="table-layout:fixed;width:100%;">' + colg;
+    for (li = 0; li < normals.length; li++) lh += leanTr(normals[li]);
+    lh += '</table>';
+    lh += '<div class="shint" style="margin:12px 0 6px;">后端 / 控制台进程（cmd、conhost、powershell、wscript；一键选中不包含，需清请单独勾选）</div>';
+    lh += '<table class="stable" style="table-layout:fixed;">' + colg;
+    for (li = 0; li < backs.length; li++) lh += leanTr(backs[li]);
+    lh += '</table></div>';
+    document.getElementById('inner').innerHTML = lh;
     fitList();
     return;
   }
@@ -999,6 +1283,17 @@ window.onbeforeunload = function () {
 <div id="tabsbar"></div>
 </div>
 <div id="headbar"></div>
+<div id="leanMask" style="display:none;position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(30,60,55,.45);z-index:99;">
+  <div class="lm-card">
+    <div class="lm-title">选择清理方式</div>
+    <div class="lm-sub">已选中进程，怎么结束它们？</div>
+    <div style="text-align:center;">
+      <span class="lm-btn1" onclick="leanCleanDo('fast')">干脆利落</span>
+      <span class="lm-btn2" onclick="leanCleanDo('careful')">三思后行</span>
+    </div>
+    <div style="text-align:center;margin-top:16px;"><span class="lm-cancel" onclick="leanCleanCancel()">取消</span></div>
+  </div>
+</div>
 <div id="list"><div id="inner"></div></div>
 <div id="sctrack"><div id="scthumb"></div></div>
 </body>
