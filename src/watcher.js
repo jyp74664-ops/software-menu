@@ -26,7 +26,7 @@ try {
 
 while (true) {
   try {
-    sh.Run('powershell -NoProfile -Command "Get-CimInstance Win32_Process | ForEach-Object { $_.Name + \'|||\' + $_.CommandLine } | Set-Content -Encoding Unicode \'' + OUT + '\'"', 0, false);
+    sh.Run('powershell -NoProfile -Command "Get-CimInstance Win32_Process | ForEach-Object { $_.Name + \'|||\' + $_.CommandLine + \'|||\' + $_.WorkingSetSize + \'|||\' + $_.ExecutablePath + \'|||\' + $_.CreationDate.ToString(\'yyyy-MM-dd HH:mm:ss\') } | Set-Content -Encoding Unicode \'' + OUT + '\'"', 0, false);
   } catch (e2) {}
   WScript.Sleep(6000);
 }
