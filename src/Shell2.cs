@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 static class Program
 {
     const string VERSION = "20261208l";
-    static readonly string APPDIR = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SoftwareMenu") + "\\";
+    const string APPDIR = "C:\\Users\\root\\AppData\\Roaming\\SoftwareMenu\\";
     static NotifyIcon tray;
     static Process menuProc;
     static string HtaPath = APPDIR + "软件菜单.hta";
@@ -36,6 +36,7 @@ static class Program
         tray.Text = "软件菜单";
         var m = new ContextMenu();
         m.MenuItems.Add(new MenuItem("打开菜单", (s, e) => OpenMenu()));
+        m.MenuItems.Add(new MenuItem("重新启动", (s, e) => RestartMenu()));
         m.MenuItems.Add(new MenuItem("退出", (s, e) => ExitAll()));
         tray.ContextMenu = m;
         tray.DoubleClick += (s, e) => OpenMenu();
@@ -91,6 +92,30 @@ static class Program
             if (menuProc != null) File.WriteAllText(PidFile, menuProc.Id.ToString());
         }
         catch { }
+    }
+
+    static void RestartMenu()
+    {
+        try
+        {
+            if (File.Exists(PidFile))
+            {
+                int pid = int.Parse(File.ReadAllText(PidFile).Trim());
+                Process.GetProcessById(pid).Kill();
+            }
+        }
+        catch { }
+        try
+        {
+            if (File.Exists(WatchPidFile))
+            {
+                int pid = int.Parse(File.ReadAllText(WatchPidFile).Trim());
+                Process.Start(new ProcessStartInfo("taskkill", "/F /PID " + pid) { CreateNoWindow = true, WindowStyle = ProcessWindowStyle.Hidden });
+            }
+        }
+        catch { }
+        System.Threading.Thread.Sleep(600);
+        OpenMenu();
     }
 
     static void ExitAll()
