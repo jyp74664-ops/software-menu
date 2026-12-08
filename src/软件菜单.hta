@@ -704,6 +704,7 @@ function moveCat(c, dir) {
 var PROTF = RES + 'protect.txt';
 var leanSel = {};
 var protectMap = null;
+var protectTime = {};
 var leanSortKey = 'mem'; var leanSortDir = -1;
 var leanViewRows = [];
 function leanCmpStr(a, b) { return a < b ? -1 : (a > b ? 1 : 0); }
@@ -714,9 +715,9 @@ function leanTr(r) {
   var key = r.name.toLowerCase();
   var ctl, tag;
   if (r.system) { ctl = ''; tag = '<span style="color:#e74c3c;cursor:default;" title="系统进程，不可选">🔒</span>'; }
-  else if (r.protected) { ctl = ''; tag = '<span style="color:#e74c3c;cursor:pointer;" title="点击解锁" onclick="leanCancelOne(\'' + r.base + '\')">🔒</span>'; }
+  else if (r.protected) { ctl = ''; tag = '<span style="color:#e74c3c;cursor:pointer;" title="' + (protectTime[r.base] ? '加锁于 ' + protectTime[r.base] + ' · 点击解锁' : '保护中 · 点击解锁') + '" onclick="leanCancelOne(\'' + r.base + '\')">🔒</span>'; }
   else { ctl = '<input type="checkbox" ' + (leanSel[key] ? 'checked' : '') + ' onclick="leanToggle(\'' + key + '\')">'; tag = '<span style="color:#ffffff;text-shadow:0 0 2px #9fb5af;cursor:pointer;" title="点击加锁" onclick="leanAddOne(\'' + r.base + '\')">🔓</span>'; }
-  return '<tr><td>' + ctl + '</td><td title="' + r.cmd + '">' + r.name + '</td><td>' + r.memMb + ' MB</td><td class="desc" title="双击编辑简介" ondblclick="editProcDesc(this,\'' + r.base + '\')" style="color:#6b8f87;">' + procDesc(r.base) + '</td><td class="desc" title="' + (r.ct || '未知') + '">' + (r.ctS || '未知') + '</td><td>' + tag + '</td></tr>';
+  return '<tr><td>' + ctl + '</td><td title="' + r.cmd + '">' + r.name + '</td><td>' + r.memMb + ' MB</td><td class="desc" title="双击编辑简介" ondblclick="editProcDesc(this,\'' + r.base + '\')" style="color:#6b8f87;">' + procDesc(r.base) + '</td><td class="desc" title="' + (r.ct || '未知') + '">' + (r.ctS || '未知') + '</td><td>' + tag + '</td><td class="desc">' + (protectTime[r.base] || '') + '</td></tr>';
 }
 
 function baseName(n) { return n.toLowerCase().replace(/\.exe$/, ''); }
@@ -734,6 +735,8 @@ function loadProtect() {
         if (!s) continue;
         var hard = false;
         if (s.charAt(0) === '*') { hard = true; s = s.substring(1); }
+        var ti = s.indexOf('|||');
+        if (ti >= 0) { protectTime[s.substring(0, ti).toLowerCase()] = s.substring(ti + 3); s = s.substring(0, ti); }
         protectMap[s.toLowerCase()] = hard;
       }
     }
@@ -744,7 +747,7 @@ function saveProtect() {
   try {
     var fso = new ActiveXObject('Scripting.FileSystemObject');
     var f = fso.CreateTextFile(PROTF, true, true);
-    for (var k in protectMap) f.WriteLine((protectMap[k] ? '*' : '') + k);
+    for (var k in protectMap) f.WriteLine((protectMap[k] ? '*' : '') + k + (protectTime[k] ? '|||' + protectTime[k] : ''));
     f.Close();
   } catch (e) {}
 }
@@ -797,8 +800,9 @@ function editItemDesc(td, id) {
 function saveItemDescBlur(id, inp) { saveItemDesc(id, inp.value); render(); }
 
 var undoStack = [];
-function pushUndo() { var c = {}; for (var k in protectMap) c[k] = protectMap[k]; undoStack.push(c); if (undoStack.length > 15) undoStack.shift(); }
-function leanUndo() { if (!undoStack.length) { alert('没有可撤销的步骤（只有加锁/解锁能撤，杀进程撤不回）。'); return; } protectMap = undoStack.pop(); saveProtect(); render(); }
+function nowStamp() { var d = new Date(); function p(n) { return n < 10 ? '0' + n : '' + n; } return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()); }
+function pushUndo() { var c = {}; for (var k in protectMap) c[k] = protectMap[k]; var t = {}; for (var tk in protectTime) t[tk] = protectTime[tk]; undoStack.push({ m: c, t: t }); if (undoStack.length > 15) undoStack.shift(); }
+function leanUndo() { if (!undoStack.length) { alert('没有可撤销的步骤（只有加锁/解锁能撤，杀进程撤不回）。'); return; } var s = undoStack.pop(); protectMap = s.m; protectTime = s.t || {}; saveProtect(); render(); }
 function readLeanRows() {
   var pm = loadProtect();
   var byName = {}; var order = [];
@@ -890,21 +894,23 @@ function leanUnlockAll() {
   if (!confirm('将解除除系统硬锁外的全部保护（含误加的）。继续?')) return;
   var pm = loadProtect(); var np = {};
   for (var k in pm) if (pm[k] === true) np[k] = true;
-  protectMap = np; saveProtect(); render();
+  protectMap = np;
+  for (var tk in protectTime) if (!np[tk]) delete protectTime[tk];
+  saveProtect(); render();
 }
 function leanAddProtect() {
   var names = leanCheckedNames(); if (!names.length) { alert('先勾选要保护的进程。'); return; }
   if (!confirm('将对选中的 ' + names.length + ' 个进程加保护。继续?')) return;
   var pm = loadProtect(); pushUndo();
-  for (var i = 0; i < names.length; i++) pm[baseName(names[i])] = false;
+  for (var i = 0; i < names.length; i++) { pm[baseName(names[i])] = false; protectTime[baseName(names[i])] = nowStamp(); }
   saveProtect(); leanSel = {}; render();
 }
-function leanAddOne(k) { var pm = loadProtect(); pushUndo(); pm[k] = false; saveProtect(); render(); }
+function leanAddOne(k) { var pm = loadProtect(); pushUndo(); pm[k] = false; protectTime[k] = nowStamp(); saveProtect(); render(); }
 function leanCancelOne(k) {
   var pm = loadProtect();
   if (pm[k] === true) return;
   pushUndo();
-  delete pm[k]; saveProtect(); render();
+  delete pm[k]; delete protectTime[k]; saveProtect(); render();
 }
 
 function render() {
@@ -971,13 +977,14 @@ function render() {
     else if (leanSortKey === 'desc') lrows.sort(function (x, y) { return dir * leanCmpStr(procDesc(x.base), procDesc(y.base)); });
     else if (leanSortKey === 'prot') lrows.sort(function (x, y) { var rx = x.system ? 2 : (x.protected ? 1 : 0); var ry = y.system ? 2 : (y.protected ? 1 : 0); return dir * (rx - ry); });
     else if (leanSortKey === 'start') lrows.sort(function (x, y) { return dir * leanCmpStr(x.ct || '9999', y.ct || '9999'); });
+    else if (leanSortKey === 'ptime') lrows.sort(function (x, y) { return dir * leanCmpStr(protectTime[x.base] || '9999', protectTime[y.base] || '9999'); });
     leanViewRows = lrows;
     var selKeys = [];
     for (var si = 0; si < lrows.length; si++) if (!lrows[si].system && !BACKEND[lrows[si].base] && !lrows[si].protected) selKeys.push(lrows[si].name.toLowerCase());
     var allSel = selKeys.length > 0;
     for (var sj = 0; sj < selKeys.length; sj++) if (!leanSel[selKeys[sj]]) { allSel = false; break; }
-    var headTr = '<tr class="head"><th style="width:26px"><input type="checkbox" onclick="leanToggleAll(this)"' + (allSel ? ' checked' : '') + '></th><th style="cursor:pointer;" onclick="leanSortBy(\'name\')">进程' + leanArrow('name') + '</th><th style="width:90px;cursor:pointer;" onclick="leanSortBy(\'mem\')">内存' + leanArrow('mem') + '</th><th style="width:150px;cursor:pointer;" onclick="leanSortBy(\'desc\')">简介' + leanArrow('desc') + '</th><th style="width:125px;cursor:pointer;" onclick="leanSortBy(\'start\')">启动时间' + leanArrow('start') + '</th><th style="width:60px;cursor:pointer;" onclick="leanSortBy(\'prot\')">保护' + leanArrow('prot') + '</th></tr>';
-    var colg = '<colgroup><col style="width:26px"><col><col style="width:90px"><col style="width:150px"><col style="width:125px"><col style="width:60px"></colgroup>';
+    var headTr = '<tr class="head"><th style="width:26px"><input type="checkbox" onclick="leanToggleAll(this)"' + (allSel ? ' checked' : '') + '></th><th style="cursor:pointer;" onclick="leanSortBy(\'name\')">进程' + leanArrow('name') + '</th><th style="width:90px;cursor:pointer;" onclick="leanSortBy(\'mem\')">内存' + leanArrow('mem') + '</th><th style="width:150px;cursor:pointer;" onclick="leanSortBy(\'desc\')">简介' + leanArrow('desc') + '</th><th style="width:125px;cursor:pointer;" onclick="leanSortBy(\'start\')">启动时间' + leanArrow('start') + '</th><th style="width:60px;cursor:pointer;" onclick="leanSortBy(\'prot\')">保护' + leanArrow('prot') + '</th><th style="width:150px;cursor:pointer;" onclick="leanSortBy(\'ptime\')">保护时间' + leanArrow('ptime') + '</th></tr>';
+    var colg = '<colgroup><col style="width:26px"><col><col style="width:90px"><col style="width:150px"><col style="width:125px"><col style="width:60px"><col style="width:150px"></colgroup>';
     var normals = [], backs = [];
     for (var li = 0; li < lrows.length; li++) { (BACKEND[lrows[li].base] ? backs : normals).push(lrows[li]); }
     document.getElementById('headbar').innerHTML =
