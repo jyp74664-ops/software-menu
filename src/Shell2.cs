@@ -8,7 +8,7 @@ using System.Runtime.InteropServices;
 
 static class Program
 {
-    const string VERSION = "20261208a";
+    const string VERSION = "20261208l";
     static readonly string APPDIR = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SoftwareMenu") + "\\";
     static NotifyIcon tray;
     static Process menuProc;
@@ -21,9 +21,14 @@ static class Program
     [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h, int cmd);
     [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
 
+    static System.Threading.Mutex mutex;
+    static bool created;
+
     [STAThread]
     static void Main()
     {
+        mutex = new System.Threading.Mutex(true, "SoftwareMenuTraySingleInstance", out created);
+        if (!created) { OpenMenu(); return; }
         Extract();
         Application.EnableVisualStyles();
         tray = new NotifyIcon();
@@ -76,13 +81,8 @@ static class Program
     {
         try
         {
-            if (File.Exists(PidFile))
-            {
-                int pid = int.Parse(File.ReadAllText(PidFile).Trim());
-                Process.GetProcessById(pid);
-                IntPtr h = FindWindow(null, "软件菜单");
-                if (h != IntPtr.Zero) { ShowWindow(h, 9); SetForegroundWindow(h); return; }
-            }
+            IntPtr h = FindWindow(null, "软件菜单");
+            if (h != IntPtr.Zero) { ShowWindow(h, 9); SetForegroundWindow(h); return; }
         }
         catch { }
         try
