@@ -63,6 +63,8 @@
   .add:hover{opacity:1;color:#4a8578;}
   .drvsel{padding:5px 8px;border:1px solid #d5e8e2;border-radius:8px;color:#4a8578;font-size:12px;margin-right:8px;background:#fff;}
   .scanbox{background:#fff;border-radius:10px;box-shadow:0 1px 6px rgba(80,150,140,.10);padding:4px 0;margin:0 0 14px;}
+  .tabdis{color:#b9c6c2;cursor:not-allowed;}
+  .scanstate{margin-left:10px;color:#4a8578;font-size:12px;}
   .shint{padding:10px 14px;color:#6b8f87;font-size:12px;}
   .stable{width:100%;border-collapse:collapse;font-size:12px;background:#ffffff;}
   .stable td{padding:7px 14px;border-bottom:1px solid #eef5f3;vertical-align:middle;background:#ffffff;}
@@ -81,11 +83,102 @@
   tr.hover td{background:#e6f5f1 !important;border-top:2px dashed #6cc0b4;}
   body{overflow:hidden;}
   #list{overflow:hidden;padding-right:10px;position:relative;}
+  #inner{padding-bottom:16px;}
   body{position:relative;}
   #sctrack{position:absolute;right:2px;width:8px;border-radius:4px;background:#eef2f1;visibility:hidden;}
   #scthumb{position:absolute;left:0;width:8px;border-radius:4px;background:#7d8c89;cursor:pointer;}
   #scthumb:hover{background:#4c5a57;}
   tr.row td{white-space:nowrap;}
+  /* ===== 皮肤：暗夜黑 ===== */
+  body.sk-night{background:#171d1c;color:#c8d6d2;}
+  body.sk-night .banner{background:linear-gradient(135deg,#1d2523,#23302c);border-bottom:1px solid #2c3a36;}
+  body.sk-night .banner h1{color:#9fd0c4;}
+  body.sk-night .banner .tip{color:#7d968f;}
+  body.sk-night #q{background:#202b28;border-color:#35453f;color:#c8d6d2;}
+  body.sk-night .tab{background:#202b28;border-color:#35453f;color:#9fb5af;}
+  body.sk-night .tab.on{background:#3f7a6d;border-color:#3f7a6d;color:#fff;}
+  body.sk-night .tab:hover{background:#26332f;}
+  body.sk-night .tab.on:hover{background:#377063;}
+  body.sk-night .favbox,body.sk-night .panel,body.sk-night #headbar,body.sk-night .scanbox{background:#1e2725;}
+  body.sk-night .favbox .lab{color:#7fb5a8;}
+  body.sk-night tr.head th{background:#24312d;color:#8fc0b4;}
+  body.sk-night tr.grp td{background:#202b28;color:#8fc0b4;border-top:1px solid #2c3a36;}
+  body.sk-night tr.row td{border-top:1px solid #263330;}
+  body.sk-night tr.row:hover td{background:#24302c;}
+  body.sk-night td.desc{color:#7d968f;}
+  body.sk-night .run{color:#6fc0a5;}
+  body.sk-night .stop{color:#6d807b;}
+  body.sk-night .stable,body.sk-night .stable td{background:#1e2725;}
+  body.sk-night .stable td{border-bottom:1px solid #263330;}
+  body.sk-night .stable tr:hover td{background:#24302c;}
+  body.sk-night .sname{color:#c2d6d0;}
+  body.sk-night .sp{color:#7d968f;}
+  body.sk-night .added{color:#6d807b;}
+  body.sk-night .cbtn,body.sk-night .drvsel{background:#202b28;border-color:#35453f;color:#8fc0b4;}
+  body.sk-night .cbtn:hover{background:#26332f;}
+  body.sk-night .scanstate{color:#8fc0b4;}
+  body.sk-night .shint{color:#8aa39c;}
+  body.sk-night .star{color:#4a5a55;}
+  body.sk-night .tabdis{color:#5a6a65;}
+  body.sk-night .sadd{background:#3f7a6d;}
+  body.sk-night #sctrack{background:#263330;}
+  body.sk-night #scthumb{background:#55655f;}
+  /* ===== 皮肤：暖阳 ===== */
+  body.sk-warm{background:#fbf7f2;color:#5a4636;}
+  body.sk-warm .banner{background:linear-gradient(135deg,#ffffff,#f7ead9);border-bottom:1px solid #efe0cc;}
+  body.sk-warm .banner h1{color:#a0622d;}
+  body.sk-warm .banner .tip{color:#b9977a;}
+  body.sk-warm #q{border-color:#e8d8c2;color:#5a4636;}
+  body.sk-warm .tab{background:#fff;border-color:#e8d8c2;color:#a08468;}
+  body.sk-warm .tab.on{background:#c07a3a;border-color:#c07a3a;color:#fff;}
+  body.sk-warm .tab:hover{background:#f7ecdd;}
+  body.sk-warm .tab.on:hover{background:#b06c2e;}
+  body.sk-warm tr.head th{background:#f7ecdd;color:#a0622d;}
+  body.sk-warm tr.grp td{background:#fbf4ea;color:#a0622d;border-top:1px solid #efe0cc;}
+  body.sk-warm tr.row td{border-top:1px solid #f0e6d8;}
+  body.sk-warm tr.row:hover td{background:#fbf4ea;}
+  body.sk-warm td.desc{color:#b39a80;}
+  body.sk-warm .run{color:#c07a3a;}
+  body.sk-warm .stop{color:#c9b8a4;}
+  body.sk-warm .stable td{border-bottom:1px solid #f0e6d8;}
+  body.sk-warm .stable tr:hover td{background:#fbf4ea;}
+  body.sk-warm .sname{color:#6b4a2a;}
+  body.sk-warm .sp{color:#b9a189;}
+  body.sk-warm .cbtn,body.sk-warm .drvsel{border-color:#e8d8c2;color:#a0622d;}
+  body.sk-warm .cbtn:hover{background:#f7ecdd;}
+  body.sk-warm .scanstate{color:#a0622d;}
+  body.sk-warm .shint{color:#a08468;}
+  body.sk-warm .sadd{background:#c07a3a;}
+  body.sk-warm #sctrack{background:#f0e6d8;}
+  body.sk-warm #scthumb{background:#b9977a;}
+  /* ===== 皮肤：雾蓝 ===== */
+  body.sk-blue{background:#f5f8fc;color:#3d4a5c;}
+  body.sk-blue .banner{background:linear-gradient(135deg,#ffffff,#e3ecf7);border-bottom:1px solid #dce6f2;}
+  body.sk-blue .banner h1{color:#3a6ea8;}
+  body.sk-blue .banner .tip{color:#8ba3c0;}
+  body.sk-blue #q{border-color:#d5e0ee;color:#3d4a5c;}
+  body.sk-blue .tab{background:#fff;border-color:#d5e0ee;color:#6b87a8;}
+  body.sk-blue .tab.on{background:#4a7ab5;border-color:#4a7ab5;color:#fff;}
+  body.sk-blue .tab:hover{background:#e8f0fa;}
+  body.sk-blue .tab.on:hover{background:#4070a8;}
+  body.sk-blue tr.head th{background:#e8f0fa;color:#3a6ea8;}
+  body.sk-blue tr.grp td{background:#f2f7fc;color:#3a6ea8;border-top:1px solid #dce6f2;}
+  body.sk-blue tr.row td{border-top:1px solid #e5edf6;}
+  body.sk-blue tr.row:hover td{background:#f2f7fc;}
+  body.sk-blue td.desc{color:#8aa0b8;}
+  body.sk-blue .run{color:#4a90c0;}
+  body.sk-blue .stop{color:#b8c4d4;}
+  body.sk-blue .stable td{border-bottom:1px solid #e5edf6;}
+  body.sk-blue .stable tr:hover td{background:#f2f7fc;}
+  body.sk-blue .sname{color:#33506e;}
+  body.sk-blue .sp{color:#93a8c0;}
+  body.sk-blue .cbtn,body.sk-blue .drvsel{border-color:#d5e0ee;color:#3a6ea8;}
+  body.sk-blue .cbtn:hover{background:#e8f0fa;}
+  body.sk-blue .scanstate{color:#3a6ea8;}
+  body.sk-blue .shint{color:#6b87a8;}
+  body.sk-blue .sadd{background:#4a7ab5;}
+  body.sk-blue #sctrack{background:#e5edf6;}
+  body.sk-blue #scthumb{background:#7d93b0;}
 </style>
 <script>
 function resDir() {
@@ -113,6 +206,86 @@ var WATCH_PIDF = RES + '_menuwatch.pid';
 var favs = [];
 var view = 'm';
 var lastScanSt = '';
+var lastDrv = 'All';
+var curSkin = 'm';
+var sortMode = 'd';
+
+function loadSort() {
+  try {
+    var fso = new ActiveXObject('Scripting.FileSystemObject');
+    if (fso.FileExists(RES + 'sort.txt')) {
+      var f = fso.OpenTextFile(RES + 'sort.txt', 1, false, 0);
+      var v = f.ReadAll().replace(/\r/g, '');
+      f.Close();
+      if (v === 'r' || v === 's' || v === 'd') sortMode = v;
+    }
+  } catch (e) {}
+}
+function setSort(v) {
+  sortMode = v;
+  try {
+    var fso = new ActiveXObject('Scripting.FileSystemObject');
+    var f = fso.OpenTextFile(RES + 'sort.txt', 2, true, 0);
+    f.Write(v);
+    f.Close();
+  } catch (e) {}
+  render();
+}
+
+function sortedCopy(list) {
+  var arr = [], i;
+  for (i = 0; i < list.length; i++) { list[i]._si = i; arr.push(list[i]); }
+  arr.sort(function (a, b) {
+    var ra = isRunning(a) ? 1 : 0, rb = isRunning(b) ? 1 : 0;
+    if (sortMode === 'r') { if (ra !== rb) return rb - ra; }
+    else { if (ra !== rb) return ra - rb; }
+    return a._si - b._si;
+  });
+  return arr;
+}
+
+function rowHtml(it) {
+  var idx = idxOf(it.id);
+  var isFav = favs.indexOf(it.id) >= 0;
+  var running = isRunning(it);
+  var btns = running ? '<button class="off" onclick="kill(' + idx + ')">关 闭</button>'
+                     : '<button class="go" onclick="launch(' + idx + ')">启 动</button>';
+  var stt = running ? '<span class="run">● 在跑</span>' : '<span class="stop">○ 未跑</span>';
+  return '<tr class="row" id="row' + idx + '" onmousedown="down(event,' + idx + ')" onmouseenter="enter(' + idx + ')">' +
+          '<td class="ctr"><span class="star' + (isFav ? ' on' : '') + '" title="收藏/取消收藏" onclick="toggleFav(\'' + it.id + '\')">' + (isFav ? '★' : '☆') + '</span></td>' +
+          '<td><img src="' + it.ico + '">' + it.n + '</td>' +
+          '<td class="desc" title="' + it.d + '">' + it.d + '</td>' +
+          '<td>' + stt + '</td>' +
+          '<td>' + btns +
+          (it.grp === 'x' ? '<span class="rst" title="还原到启动项" onclick="restoreTo(\'' + it.id + '\')">↩</span>'
+                          : '<span class="add" title="加入工具盒" onclick="addToTool(\'' + it.id + '\')">＋</span>') +
+          '<span class="fico" title="打开安装文件夹" onclick="openDir(' + idx + ')"></span></td></tr>';
+}
+
+function loadSkin() {
+  try {
+    var fso = new ActiveXObject('Scripting.FileSystemObject');
+    if (fso.FileExists(RES + 'skin.txt')) {
+      var f = fso.OpenTextFile(RES + 'skin.txt', 1, false, 0);
+      var v = f.ReadAll().replace(/\r/g, '');
+      f.Close();
+      if (v) curSkin = v;
+    }
+  } catch (e) {}
+}
+function applySkin() {
+  document.body.className = (curSkin === 'm') ? '' : ('sk-' + curSkin);
+}
+function setSkin(v) {
+  curSkin = v;
+  applySkin();
+  try {
+    var fso = new ActiveXObject('Scripting.FileSystemObject');
+    var f = fso.OpenTextFile(RES + 'skin.txt', 2, true, 0);
+    f.Write(v);
+    f.Close();
+  } catch (e) {}
+}
 var catOrder = [];
 var collapsed = {};
 var procNames = {};
@@ -233,7 +406,12 @@ function refreshStates() {
   if (dragStarted || fdragStarted) return;
   if (view === 'scan') {
     var sst = readScanStatus();
-    if (sst !== lastScanSt) { lastScanSt = sst; render(); }
+    if (sst !== lastScanSt) {
+      var oldPh = (lastScanSt || '').split('|')[0];
+      var newPh = sst.split('|')[0];
+      lastScanSt = sst;
+      if (newPh !== oldPh) render(); else updateScanState(sst);
+    }
     return;
   }
   try {
@@ -351,6 +529,47 @@ function readScanStatus() {
   } catch (e) { return ''; }
 }
 
+function fmtDur(sec) {
+  if (sec < 60) return sec + ' 秒';
+  return Math.floor(sec / 60) + ' 分 ' + (sec % 60) + ' 秒';
+}
+
+function scanStateText(st) {
+  var pa = (st || '').split('|');
+  if (pa[0] !== 'running') return '';
+  var t = '扫描中…已发现 ' + (pa[1] || 0) + ' 个';
+  if (pa[2]) {
+    var el = Math.floor(Date.now() / 1000) - parseInt(pa[2], 10);
+    if (el >= 0) t += ' · 已用时 ' + fmtDur(el);
+  }
+  return t;
+}
+
+function tickScan() {
+  try {
+    var st = readScanStatus();
+    if (st.split('|')[0] === 'running') updateScanState(st);
+  } catch (e) {}
+}
+
+function updateScanState(sst) {
+  try {
+    var el = document.getElementById('scanstate');
+    var btn = document.getElementById('scanbtn');
+    if (!el || !btn) return;
+    var pa = sst.split('|');
+    if (pa[0] === 'running') {
+      el.textContent = scanStateText(sst);
+      btn.className = 'tab tabdis';
+      btn.textContent = '扫描中';
+    } else {
+      el.textContent = '';
+      btn.className = 'tab';
+      btn.textContent = '开始扫描';
+    }
+  } catch (e) {}
+}
+
 function readScanResults() {
   var out = [];
   try {
@@ -373,8 +592,15 @@ function startScan() {
   if (st === 'running') { alert('正在扫描中，请稍候…'); return; }
   var d = 'All';
   try { d = document.getElementById('drvsel').value; } catch (e) {}
+  lastDrv = d;
   var sh = new ActiveXObject('WScript.Shell');
   sh.Run('powershell -NoProfile -ExecutionPolicy Bypass -File "' + RES + 'scan.ps1" ' + d, 0, false);
+  try {
+    var fso = new ActiveXObject('Scripting.FileSystemObject');
+    var fw = fso.OpenTextFile(RES + 'scan-status.txt', 2, true, 0);
+    fw.Write('running|0|' + Math.floor(Date.now() / 1000));
+    fw.Close();
+  } catch (e) {}
   view = 'scan';
   render();
 }
@@ -452,20 +678,30 @@ function render() {
 
   var xc = 0;
   for (i = 0; i < items.length; i++) if (items[i].grp === 'x') xc++;
+  var stb = readScanStatus();
+  var runb = stb.split('|')[0] === 'running';
+  var stxt = scanStateText(stb);
   document.getElementById('tabsbar').innerHTML = '<div class="tabs"><span class="tab' + (view === 'm' ? ' on' : '') + '" onclick="setView(\'m\')">启动项</span>' +
           '<span class="tab' + (view === 'x' ? ' on' : '') + '" onclick="setView(\'x\')">工具盒（' + xc + '）</span>' +
           '<span class="tab' + (view === 'scan' ? ' on' : '') + '" onclick="setView(\'scan\')">扫描结果</span>' +
-          '<select id="drvsel" class="drvsel"><option value="All">全盘</option><option value="C">C:</option><option value="D">D:</option><option value="E">E:</option></select>' +
-          '<span class="tab" onclick="startScan()">扫描入库</span></div>';
+          '<select id="drvsel" class="drvsel" onchange="lastDrv=this.value"><option value="All"' + (lastDrv === 'All' ? ' selected' : '') + '>全盘</option><option value="C"' + (lastDrv === 'C' ? ' selected' : '') + '>C:</option><option value="D"' + (lastDrv === 'D' ? ' selected' : '') + '>D:</option><option value="E"' + (lastDrv === 'E' ? ' selected' : '') + '>E:</option></select>' +
+          '<span class="tab' + (runb ? ' tabdis' : '') + '" id="scanbtn" onclick="startScan()">' + (runb ? '扫描中' : '开始扫描') + '</span>' +
+          '<span id="scanstate" class="scanstate">' + stxt + '</span>' +
+          '<select id="sortsel" class="drvsel" onchange="setSort(this.value)"><option value="d"' + (sortMode === 'd' ? ' selected' : '') + '>拖拽顺序</option><option value="r"' + (sortMode === 'r' ? ' selected' : '') + '>在跑优先</option><option value="s"' + (sortMode === 's' ? ' selected' : '') + '>未跑优先</option></select>' +
+          '<select id="skinsel" class="drvsel" onchange="setSkin(this.value)"><option value="m"' + (curSkin === 'm' ? ' selected' : '') + '>薄荷绿</option><option value="night"' + (curSkin === 'night' ? ' selected' : '') + '>暗夜黑</option><option value="warm"' + (curSkin === 'warm' ? ' selected' : '') + '>暖阳</option><option value="blue"' + (curSkin === 'blue' ? ' selected' : '') + '>雾蓝</option></select></div>';
 
   if (view === 'scan') {
     document.getElementById('headbar').innerHTML = '';
     var st = readScanStatus();
-    var srows = (st === 'running') ? [] : readScanResults();
+    var run = st.split('|')[0] === 'running';
+    var srows = run ? [] : readScanResults();
     html += '<div class="scanbox">';
-    if (st === 'running') html += '<div class="shint">正在扫描，请稍候…（全盘扫描约 1~3 分钟，完成后自动出现列表）</div>';
+    if (run) html += '<div class="shint">正在扫描，请稍候…（全盘扫描约 1~3 分钟，完成后自动出现列表）</div>';
     else if (!srows.length) html += '<div class="shint">还没扫描。选盘符 → 点「扫描入库」。</div>';
-    else html += '<div class="shint">扫描完成，共 ' + srows.length + ' 条，点右侧「加入」进菜单。</div>';
+    else {
+      var dur = st.split('|')[2];
+      html += '<div class="shint">扫描完成，共 ' + srows.length + ' 条' + (dur ? '，耗时 ' + fmtDur(parseInt(dur, 10)) : '') + '，点右侧「加入」进菜单。</div>';
+    }
     html += '<table class="stable">';
     for (var s = 0; s < srows.length; s++) {
       var p = srows[s];
@@ -504,6 +740,18 @@ function render() {
 
   var list = getList();
 
+  if (view === 'm' && sortMode !== 'd') {
+    var slist = sortedCopy(list);
+    document.getElementById('headbar').innerHTML = '<table><tr class="head"><th style="width:34px"></th><th style="width:180px">软件</th><th>简介</th><th style="width:70px">状态</th><th style="width:150px">操作</th></tr></table>';
+    html += '<div class="panel"><table><colgroup><col style="width:34px"><col style="width:180px"><col><col style="width:70px"><col style="width:150px"></colgroup>';
+    html += '<tr class="grp"><td colspan="5">' + (sortMode === 'r' ? '已按「在跑优先」排列' : '已按「未跑优先」排列') + '，状态变化实时重排；下拉换回「拖拽顺序」恢复分组。</td></tr>';
+    for (i = 0; i < slist.length; i++) html += rowHtml(slist[i]);
+    html += '</table></div>';
+    document.getElementById('inner').innerHTML = html;
+    fitList();
+    return;
+  }
+
   document.getElementById('headbar').innerHTML = '<table><tr class="head"><th style="width:34px"></th><th style="width:180px">软件</th><th>简介</th><th style="width:70px">状态</th><th style="width:150px">操作</th></tr></table>';
   html += '<div class="panel"><table><colgroup><col style="width:34px"><col style="width:180px"><col><col style="width:70px"><col style="width:150px"></colgroup>';
   if (kw) html += '<tr class="grp"><td colspan="5">搜索中：找到 ' + list.length + ' 项（搜索时不能拖拽，清空搜索框恢复）</td></tr>';
@@ -519,21 +767,7 @@ function render() {
     if (collapsed[c]) continue;
     for (i = 0; i < list.length; i++) {
       if (list[i].c !== c) continue;
-      var idx = idxOf(list[i].id);
-      var isFav = favs.indexOf(list[i].id) >= 0;
-      var running = isRunning(list[i]);
-      var btns = running ? '<button class="off" onclick="kill(' + idx + ')">关 闭</button>'
-                         : '<button class="go" onclick="launch(' + idx + ')">启 动</button>';
-      var st = running ? '<span class="run">● 在跑</span>' : '<span class="stop">○ 未跑</span>';
-      html += '<tr class="row" id="row' + idx + '" onmousedown="down(event,' + idx + ')" onmouseenter="enter(' + idx + ')">' +
-              '<td class="ctr"><span class="star' + (isFav ? ' on' : '') + '" title="收藏/取消收藏" onclick="toggleFav(\'' + list[i].id + '\')">' + (isFav ? '★' : '☆') + '</span></td>' +
-              '<td><img src="' + list[i].ico + '">' + list[i].n + '</td>' +
-              '<td class="desc" title="' + list[i].d + '">' + list[i].d + '</td>' +
-              '<td>' + st + '</td>' +
-              '<td>' + btns +
-              (list[i].grp === 'x' ? '<span class="rst" title="还原到启动项" onclick="restoreTo(\'' + list[i].id + '\')">↩</span>'
-                                   : '<span class="add" title="加入工具盒" onclick="addToTool(\'' + list[i].id + '\')">＋</span>') +
-              '<span class="fico" title="打开安装文件夹" onclick="openDir(' + idx + ')"></span></td></tr>';
+      html += rowHtml(list[i]);
     }
   }
   html += '</table></div>';
@@ -735,11 +969,15 @@ window.onload = function () {
   loadFav();
   loadGroups();
   loadAdded();
+  loadSkin();
+  applySkin();
+  loadSort();
   ensureWatcher();
   scBind();
   render();
   refreshStates();
   setInterval(refreshStates, 5000);
+  setInterval(tickScan, 1000);
   resizeTo(1360, 1000);
   moveTo(Math.max(0, (screen.width - 1360) / 2), Math.max(0, (screen.height - 1000) / 2));
 };
