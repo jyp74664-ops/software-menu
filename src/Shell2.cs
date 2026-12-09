@@ -8,8 +8,8 @@ using System.Runtime.InteropServices;
 
 static class Program
 {
-    const string VERSION = "20261208l";
-    const string APPDIR = "C:\\Users\\root\\AppData\\Roaming\\SoftwareMenu\\";
+    const string VERSION = "20261209m";
+    static readonly string APPDIR = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) + "\\SoftwareMenu\\";
     static NotifyIcon tray;
     static Process menuProc;
     static string HtaPath = APPDIR + "软件菜单.hta";
