@@ -208,6 +208,50 @@
   body.sk-blue .lm-btn1{background:#4a7ab5;}
   body.sk-blue .lm-btn2{background:#e8f0fa;border-color:#d5e0ee;color:#3a6ea8;}
   body.sk-blue .lm-cancel{color:#93a8c0;}
+  /* ===== 控件美化：pill 下拉 / 限速按钮 / 限速弹层 ===== */
+  .pill{display:inline-block;background:#fff;border:1px solid #cfe5df;border-radius:10px;padding:5px 12px;font-size:12px;color:#4a8578;margin-right:8px;cursor:pointer;position:relative;vertical-align:middle;}
+  .pill:hover{background:#eaf6f3;}
+  .pill .arr{margin-left:6px;font-size:10px;color:#9ab5ae;}
+  .pillmenu{position:absolute;top:100%;left:0;margin-top:4px;background:#fff;border:1px solid #d5e8e2;border-radius:10px;box-shadow:0 6px 20px rgba(80,150,140,.18);z-index:60;min-width:110px;}
+  .pillmenu div{padding:6px 12px;font-size:12px;color:#4a8578;cursor:pointer;white-space:nowrap;}
+  .pillmenu div:hover{background:#eaf6f3;}
+  .pillmenu div.on{color:#fff;background:#4a8578;}
+  .limbtn{display:inline-block;padding:3px 12px;border-radius:8px;background:#eaf6f3;border:1px solid #bcd9d2;color:#4a8578;font-size:12px;cursor:pointer;white-space:nowrap;}
+  .limbtn:hover{background:#dcefe9;}
+  .limon{display:inline-block;padding:3px 10px;border-radius:8px;background:#fff;border:1px solid #bcd9d2;color:#4a8578;font-size:12px;cursor:pointer;white-space:nowrap;}
+  .limon:hover{background:#eaf6f3;border-color:#7fb5aa;color:#2a6b5f;}
+  body.sk-night .pill,body.sk-night .pillmenu{background:#202b28;border-color:#35453f;}
+  body.sk-night .pill{color:#9fb5af;}
+  body.sk-night .pill:hover{background:#26332f;}
+  body.sk-night .pillmenu div{color:#9fb5af;}
+  body.sk-night .pillmenu div:hover{background:#26332f;}
+  body.sk-night .pillmenu div.on{background:#3f7a6d;color:#fff;}
+  body.sk-night .limbtn{background:#24312d;border-color:#35453f;color:#8fc0b4;}
+  body.sk-night .limbtn:hover{background:#2c3a36;}
+  body.sk-night .limon{background:#24312d;border-color:#35453f;color:#8fc0b4;}
+  body.sk-warm .pill,body.sk-warm .pillmenu{background:#fffaf3;border-color:#e8d8c2;}
+  body.sk-warm .pill{color:#a0622d;}
+  body.sk-warm .pill:hover{background:#f7ecdd;}
+  body.sk-warm .pillmenu div{color:#a0622d;}
+  body.sk-warm .pillmenu div:hover{background:#f7ecdd;}
+  body.sk-warm .pillmenu div.on{background:#c07a3a;color:#fff;}
+  body.sk-warm .limbtn{background:#f7ecdd;border-color:#e0c9a8;color:#a0622d;}
+  body.sk-warm .limbtn:hover{background:#f0e0c8;}
+  body.sk-warm .limon{background:#fffaf3;border-color:#e0c9a8;color:#a0622d;}
+  body.sk-blue .pill,body.sk-blue .pillmenu{background:#fbfdff;border-color:#d5e0ee;}
+  body.sk-blue .pill{color:#3a6ea8;}
+  body.sk-blue .pill:hover{background:#e8f0fa;}
+  body.sk-blue .pillmenu div{color:#3a6ea8;}
+  body.sk-blue .pillmenu div:hover{background:#e8f0fa;}
+  body.sk-blue .pillmenu div.on{background:#4a7ab5;color:#fff;}
+  body.sk-blue .limbtn{background:#e8f0fa;border-color:#bcd0e4;color:#3a6ea8;}
+  body.sk-blue .limbtn:hover{background:#dce8f5;}
+  body.sk-blue .limon{background:#fbfdff;border-color:#bcd0e4;color:#3a6ea8;}
+  #limInput{width:150px;padding:9px 10px;border:1px solid #cfe5df;border-radius:10px;font-size:15px;text-align:center;outline:none;background:#fff;color:#3c5550;font-family:inherit;}
+  #limInput:focus{border-color:#6cc0b4;box-shadow:0 0 0 3px rgba(108,192,180,.18);}
+  body.sk-night #limInput{background:#202b28;border-color:#35453f;color:#c8d6d2;}
+  body.sk-warm #limInput{border-color:#e8d8c2;color:#5a4636;}
+  body.sk-blue #limInput{border-color:#d5e0ee;color:#3d4a5c;}
 </style>
 <script>
 function resDir() {
@@ -305,6 +349,33 @@ function loadSkin() {
 function applySkin() {
   document.body.className = (curSkin === 'm') ? '' : ('sk-' + curSkin);
 }
+var pillOpen = '';
+function pillHtml(name, cur, opts) {
+  var lab = cur, i;
+  for (i = 0; i < opts.length; i++) if (opts[i][0] === cur) lab = opts[i][1];
+  var h = '<span class="pill" onclick="pillToggle(\'' + name + '\',event)">' + lab + '<span class="arr">▾</span>';
+  if (pillOpen === name) {
+    h += '<span class="pillmenu">';
+    for (i = 0; i < opts.length; i++) h += '<div' + (opts[i][0] === cur ? ' class="on"' : '') + ' onclick="pillPick(\'' + name + '\',\'' + opts[i][0] + '\',event)">' + opts[i][1] + '</div>';
+    h += '</span>';
+  }
+  h += '</span>';
+  return h;
+}
+function pillToggle(name, e) {
+  if (e) { if (e.stopPropagation) e.stopPropagation(); else if (window.event) window.event.cancelBubble = true; }
+  pillOpen = (pillOpen === name ? '' : name);
+  render();
+}
+function pillPick(name, val, e) {
+  if (e) { if (e.stopPropagation) e.stopPropagation(); else if (window.event) window.event.cancelBubble = true; }
+  pillOpen = '';
+  if (name === 'drv') lastDrv = val;
+  else if (name === 'sort') setSort(val);
+  else if (name === 'skin') setSkin(val);
+  render();
+}
+
 function setSkin(v) {
   curSkin = v;
   applySkin();
@@ -619,9 +690,7 @@ function readScanResults() {
 function startScan() {
   var st = readScanStatus();
   if (st === 'running') { alert('正在扫描中，请稍候…'); return; }
-  var d = 'All';
-  try { d = document.getElementById('drvsel').value; } catch (e) {}
-  lastDrv = d;
+  var d = lastDrv;
   var sh = new ActiveXObject('WScript.Shell');
   sh.Run('powershell -NoProfile -ExecutionPolicy Bypass -File "' + RES + 'scan.ps1" ' + d, 0, false);
   try {
@@ -711,13 +780,14 @@ function leanCmpStr(a, b) { return a < b ? -1 : (a > b ? 1 : 0); }
 function leanArrow(k) { if (leanSortKey !== k) return ''; return leanSortDir > 0 ? ' ▲' : ' ▼'; }
 function leanSortBy(k) { if (leanSortKey === k) leanSortDir = -leanSortDir; else { leanSortKey = k; leanSortDir = (k === 'name' || k === 'desc') ? 1 : -1; } render(); }
 var BACKEND = { 'cmd':1, 'conhost':1, 'powershell':1, 'wscript':1, 'pwsh':1 };
+var SYSNAMES = { svchost:1, 'memory compression':1, registry:1, smss:1, csrss:1, wininit:1, services:1, lsass:1, winlogon:1, fontdrvhost:1, system:1, 'secure system':1, mshta:1, dllhost:1, runtimebroker:1, searchhost:1, startmenuexperiencehost:1, nvcontainer:1, wudfhost:1, audiodg:1, msedgewebview2:1 };
 function leanTr(r) {
   var key = r.name.toLowerCase();
   var ctl, tag;
-  if (r.system) { ctl = ''; tag = '<span style="color:#e74c3c;cursor:default;" title="系统进程，不可选">🔒</span>'; }
+  if (r.system) { ctl = ''; tag = '<span style="color:#9ab5ae;cursor:default;" title="系统进程，不可选">系统</span>'; }
   else if (r.protected) { ctl = ''; tag = '<span style="color:#e74c3c;cursor:pointer;" title="' + (protectTime[r.base] ? '加锁于 ' + protectTime[r.base] + ' · 点击解锁' : '保护中 · 点击解锁') + '" onclick="leanCancelOne(\'' + r.base + '\')">🔒</span>'; }
   else { ctl = '<input type="checkbox" ' + (leanSel[key] ? 'checked' : '') + ' onclick="leanToggle(\'' + key + '\')">'; tag = '<span style="color:#ffffff;text-shadow:0 0 2px #9fb5af;cursor:pointer;" title="点击加锁" onclick="leanAddOne(\'' + r.base + '\')">🔓</span>'; }
-  return '<tr><td>' + ctl + '</td><td title="' + r.cmd + '">' + r.name + '</td><td>' + r.memMb + ' MB</td><td class="desc" title="双击编辑简介" ondblclick="editProcDesc(this,\'' + r.base + '\')" style="color:#6b8f87;">' + procDesc(r.base) + '</td><td class="desc" title="' + (r.ct || '未知') + '">' + (r.ctS || '未知') + '</td><td>' + tag + '</td><td class="desc">' + (protectTime[r.base] || '') + '</td></tr>';
+  return '<tr><td>' + ctl + '</td><td title="' + r.cmd + '">' + r.name + '</td><td>' + r.memMb + ' MB</td><td class="desc" title="双击编辑简介" ondblclick="editProcDesc(this,\'' + r.base + '\')" style="color:#6b8f87;">' + procDesc(r.base) + '</td><td class="desc" title="' + (r.ct || '未知') + '">' + (r.ctS || '未知') + '</td><td>' + leanLimitCell(r) + '</td><td>' + tag + '</td><td class="desc">' + (protectTime[r.base] || '') + '</td></tr>';
 }
 
 function baseName(n) { return n.toLowerCase().replace(/\.exe$/, ''); }
@@ -838,7 +908,7 @@ function readLeanRows() {
     r.hardlock = (has === true);
     r.protected = (has === true || has === false);
     var pw = (r.path || '').toLowerCase();
-    r.system = r.hardlock || pw.indexOf('c:\\windows\\') === 0 || (pw === '' && has !== false);
+    r.system = !!(r.hardlock || pw.indexOf('c:\\windows\\') === 0 || SYSNAMES[r.base]);
     rows.push(r);
   }
   rows.sort(function (a, b) { return b.memMb - a.memMb; });
@@ -879,15 +949,25 @@ function leanCleanDo(mode) {
   document.getElementById('leanMask').style.display = 'none';
   var names = leanCleanNames; leanCleanNames = [];
   var sh = new ActiveXObject('WScript.Shell');
+  var done = [];
   if (mode === 'fast') {
-    for (var i = 0; i < names.length; i++) { try { sh.Run('taskkill /F /IM "' + names[i] + '"', 0, false); } catch (e) {} }
+    for (var i = 0; i < names.length; i++) { try { sh.Run('taskkill /F /IM "' + names[i] + '"', 0, false); done.push(names[i]); } catch (e) {} }
   } else {
     for (var j = 0; j < names.length; j++) {
       if (!confirm('是否确定结束进程：' + names[j] + ' ？')) continue;
-      try { sh.Run('taskkill /F /IM "' + names[j] + '"', 0, false); } catch (e) {}
+      try { sh.Run('taskkill /F /IM "' + names[j] + '"', 0, false); done.push(names[j]); } catch (e) {}
     }
   }
   leanSel = {}; render();
+  leanStatShow(done);
+  setTimeout(function () { leanStatShow([]); }, 10000);
+}
+function leanStatShow(done) {
+  try {
+    var el = document.getElementById('leanstat');
+    if (!el) return;
+    el.textContent = done.length ? '正在关闭：' + done.join('、') + ' · 清理 ' + done.length + ' 个' : '';
+  } catch (e) {}
 }
 function leanCleanCancel() { document.getElementById('leanMask').style.display = 'none'; leanCleanNames = []; }
 function leanUnlockAll() {
@@ -913,6 +993,94 @@ function leanCancelOne(k) {
   delete pm[k]; delete protectTime[k]; saveProtect(); render();
 }
 
+var limitMap = null; var limPathMap = {}; var limNonce = ''; var limPollCount = 0;
+function loadLimit(force) {
+  if (limitMap && !force) return limitMap;
+  limitMap = {};
+  try {
+    var fso = new ActiveXObject('Scripting.FileSystemObject');
+    if (fso.FileExists(RES + 'limit.txt')) {
+      var f = fso.OpenTextFile(RES + 'limit.txt', 1, false, -1);
+      var txt = f.ReadAll(); f.Close();
+      var ls = txt.split('\n');
+      for (var i = 0; i < ls.length; i++) {
+        var s = ls[i].replace(/\r/g, ''); if (!s) continue;
+        var p = s.indexOf('|||'); if (p < 0) continue;
+        limitMap[s.substring(0, p).toLowerCase()] = parseInt(s.substring(p + 3), 10);
+      }
+    }
+  } catch (e) {}
+  return limitMap;
+}
+function leanLimitCell(r) {
+  if (r.system) return '<span style="color:#9ab5ae;cursor:default;" title="系统进程不限速">系统</span>';
+  var v = loadLimit()[r.base];
+  if (v) return '<span class="limon" title="上传限速 ' + v + ' KB/s（千字节/秒），点击修改" onclick="leanLimitSet(\'' + r.base + '\')">' + v + ' KB/s</span>' +
+                '<span class="limbtn" style="margin-left:6px;" title="解除限速" onclick="leanLimitClear(\'' + r.base + '\')">解除限速</span>';
+  return '<span class="limbtn" onclick="leanLimitSet(\'' + r.base + '\')">限 速</span>';
+}
+var limBase = '', limMode = '';
+function leanLimitSet(b) {
+  limBase = b; limMode = 'set';
+  try {
+    document.getElementById('limTitle').textContent = '设置上传限速';
+    document.getElementById('limSub').textContent = '给「' + b + '」限上传带宽，输入数字（KB/s，千字节/秒）；从 0 开始，0 表示不限速，负数不允许。系统自带功能限不了下载；点确定后会弹一次管理员确认。';
+    document.getElementById('limRow').style.display = '';
+    document.getElementById('limInput').value = '' + (loadLimit()[b] || 500);
+    document.getElementById('limMask').style.display = 'block';
+    document.getElementById('limInput').focus();
+  } catch (e) {}
+}
+function leanLimitClear(b) {
+  limBase = b; limMode = 'clear';
+  try {
+    document.getElementById('limTitle').textContent = '解除限速';
+    document.getElementById('limSub').textContent = '将解除「' + b + '」的上传限速（删除对应系统 QoS 策略）。点确定后弹一次管理员确认。';
+    document.getElementById('limRow').style.display = 'none';
+    document.getElementById('limMask').style.display = 'block';
+  } catch (e) {}
+}
+function limClose() { try { document.getElementById('limMask').style.display = 'none'; } catch (e) {} }
+function limOk() {
+  if (limMode === 'set') {
+    var raw = document.getElementById('limInput').value.replace(/\s/g, '');
+    if (!/^\d+$/.test(raw)) { alert('限速值要从 0 开始（0 或正整数，KB/s），0 表示不限速，负数不允许。'); return; }
+    var n = parseInt(raw, 10);
+    if (n === 0) { limClose(); limApply('remove', limBase, 0); return; }
+    limClose(); limApply('add', limBase, n);
+  } else {
+    limClose(); limApply('remove', limBase, 0);
+  }
+}
+function limApply(action, b, rateKB) {
+  var nonce = 'n' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+  limNonce = nonce; limPollCount = 0;
+  try {
+    var fso = new ActiveXObject('Scripting.FileSystemObject');
+    var f = fso.CreateTextFile(RES + 'limit-cmd.txt', true, true);
+    f.Write(action + '\t' + nonce + '\t' + b + '\t' + rateKB + '\t' + (limPathMap[b] || (b + '.exe')));
+    f.Close();
+    limPoll();
+    var sh = new ActiveXObject('WScript.Shell');
+    sh.Run('powershell -NoProfile -ExecutionPolicy Bypass -File "' + RES + 'limit-launch.ps1"', 0, false);
+  } catch (e) { alert('启动提权失败：' + e.message); limNonce = ''; }
+}
+function limPoll() {
+  if (!limNonce) return;
+  limPollCount++;
+  try {
+    var fso = new ActiveXObject('Scripting.FileSystemObject');
+    if (fso.FileExists(RES + 'limit-op-result.txt')) {
+      var f = fso.OpenTextFile(RES + 'limit-op-result.txt', 1, false, 0);
+      var t = f.ReadAll(); f.Close();
+      if (t.indexOf(limNonce + '|ok') >= 0) { limNonce = ''; loadLimit(true); render(); return; }
+      if (t.indexOf(limNonce + '|err|') >= 0) { limNonce = ''; alert('限速操作失败：' + t.substring(limNonce.length + 5)); render(); return; }
+    }
+  } catch (e) {}
+  if (limPollCount > 16) { limNonce = ''; alert('没收到管理员确认结果（是否点了「否」？）。'); render(); return; }
+  setTimeout(limPoll, 700);
+}
+
 function render() {
   var i, j;
   var html = '';
@@ -922,12 +1090,13 @@ function render() {
   var stb = readScanStatus();
   var runb = stb.split('|')[0] === 'running';
   var stxt = scanStateText(stb);
-  document.getElementById('tabsbar').innerHTML = '<div class="tabs"><span style="float:right;">' +
-          '<select id="drvsel" class="drvsel" onchange="lastDrv=this.value"><option value="All"' + (lastDrv === 'All' ? ' selected' : '') + '>全盘</option><option value="C"' + (lastDrv === 'C' ? ' selected' : '') + '>C:</option><option value="D"' + (lastDrv === 'D' ? ' selected' : '') + '>D:</option><option value="E"' + (lastDrv === 'E' ? ' selected' : '') + '>E:</option></select>' +
-          '<select id="sortsel" class="drvsel" onchange="setSort(this.value)"><option value="d"' + (sortMode === 'd' ? ' selected' : '') + '>拖拽顺序</option><option value="r"' + (sortMode === 'r' ? ' selected' : '') + '>在跑优先</option><option value="s"' + (sortMode === 's' ? ' selected' : '') + '>未跑优先</option></select>' +
-          '<select id="skinsel" class="drvsel" onchange="setSkin(this.value)"><option value="m"' + (curSkin === 'm' ? ' selected' : '') + '>薄荷绿</option><option value="night"' + (curSkin === 'night' ? ' selected' : '') + '>暗夜黑</option><option value="warm"' + (curSkin === 'warm' ? ' selected' : '') + '>暖阳</option><option value="blue"' + (curSkin === 'blue' ? ' selected' : '') + '>雾蓝</option></select>' +
+  var rightbar = '';
+  if (view === 'm') rightbar += pillHtml('sort', sortMode, [['d', '拖拽顺序'], ['r', '在跑优先'], ['s', '未跑优先']]);
+  if (view === 'scan') rightbar += pillHtml('drv', lastDrv, [['All', '全盘'], ['C', 'C:'], ['D', 'D:'], ['E', 'E:']]) +
           '<span id="scanstate" class="scanstate">' + stxt + '</span>' +
-          '<span id="scanbtn" onclick="startScan()" style="display:inline-block;margin-left:10px;padding:5px 14px;border-radius:8px;font-size:13px;' + (runb ? 'background:#ececec;border:1px solid #bbb;color:#999;cursor:default;' : 'background:#eef4ff;border:1px solid #7aa7d9;color:#3a6ea5;cursor:pointer;') + '">' + (runb ? '扫描中' : '开始扫描') + '</span></span>' +
+          '<span id="scanbtn" onclick="startScan()" style="display:inline-block;margin-left:10px;padding:5px 14px;border-radius:8px;font-size:13px;' + (runb ? 'background:#ececec;border:1px solid #bbb;color:#999;cursor:default;' : 'background:#eef4ff;border:1px solid #7aa7d9;color:#3a6ea5;cursor:pointer;') + '">' + (runb ? '扫描中' : '开始扫描') + '</span>';
+  rightbar += pillHtml('skin', curSkin, [['m', '薄荷绿'], ['night', '暗夜黑'], ['warm', '暖阳'], ['blue', '雾蓝']]);
+  document.getElementById('tabsbar').innerHTML = '<div class="tabs" style="padding-right:14px;margin-bottom:20px;"><span style="float:right;">' + rightbar + '</span>' +
           '<span class="tab' + (view === 'm' ? ' on' : '') + '" onclick="setView(\'m\')">启动项</span>' +
           '<span class="tab' + (view === 'x' ? ' on' : '') + '" onclick="setView(\'x\')">工具盒（' + xc + '）</span>' +
           '<span class="tab' + (view === 'scan' ? ' on' : '') + '" onclick="setView(\'scan\')">扫描结果</span>' +
@@ -971,6 +1140,10 @@ function render() {
     document.getElementById('headbar').innerHTML = '';
     var lrows = readLeanRows();
     if (kw) { var lf = []; for (var lj = 0; lj < lrows.length; lj++) { var lr = lrows[lj]; if ((lr.name + ' ' + procDesc(lr.base)).toLowerCase().indexOf(kw) >= 0) lf.push(lr); } lrows = lf; }
+    var sysRows = [], restRows = [];
+    for (var si = 0; si < lrows.length; si++) { if (lrows[si].system) sysRows.push(lrows[si]); else restRows.push(lrows[si]); }
+    lrows = restRows;
+    sysRows.sort(function (a, b) { return b.memMb - a.memMb; });
     var dir = leanSortDir;
     if (leanSortKey === 'name') lrows.sort(function (x, y) { return dir * leanCmpStr(x.name.toLowerCase(), y.name.toLowerCase()); });
     else if (leanSortKey === 'mem') lrows.sort(function (x, y) { return dir * (x.memMb - y.memMb); });
@@ -979,12 +1152,13 @@ function render() {
     else if (leanSortKey === 'start') lrows.sort(function (x, y) { return dir * leanCmpStr(x.ct || '9999', y.ct || '9999'); });
     else if (leanSortKey === 'ptime') lrows.sort(function (x, y) { return dir * leanCmpStr(protectTime[x.base] || '9999', protectTime[y.base] || '9999'); });
     leanViewRows = lrows;
+    for (var lp = 0; lp < lrows.length; lp++) limPathMap[lrows[lp].base] = lrows[lp].path || '';
     var selKeys = [];
     for (var si = 0; si < lrows.length; si++) if (!lrows[si].system && !BACKEND[lrows[si].base] && !lrows[si].protected) selKeys.push(lrows[si].name.toLowerCase());
     var allSel = selKeys.length > 0;
     for (var sj = 0; sj < selKeys.length; sj++) if (!leanSel[selKeys[sj]]) { allSel = false; break; }
-    var headTr = '<tr class="head"><th style="width:26px"><input type="checkbox" onclick="leanToggleAll(this)"' + (allSel ? ' checked' : '') + '></th><th style="cursor:pointer;" onclick="leanSortBy(\'name\')">进程' + leanArrow('name') + '</th><th style="width:90px;cursor:pointer;" onclick="leanSortBy(\'mem\')">内存' + leanArrow('mem') + '</th><th style="width:150px;cursor:pointer;" onclick="leanSortBy(\'desc\')">简介' + leanArrow('desc') + '</th><th style="width:125px;cursor:pointer;" onclick="leanSortBy(\'start\')">启动时间' + leanArrow('start') + '</th><th style="width:60px;cursor:pointer;" onclick="leanSortBy(\'prot\')">保护' + leanArrow('prot') + '</th><th style="width:150px;cursor:pointer;" onclick="leanSortBy(\'ptime\')">保护时间' + leanArrow('ptime') + '</th></tr>';
-    var colg = '<colgroup><col style="width:26px"><col><col style="width:90px"><col style="width:150px"><col style="width:125px"><col style="width:60px"><col style="width:150px"></colgroup>';
+    var headTr = '<tr class="head"><th style="width:26px"><input type="checkbox" onclick="leanToggleAll(this)"' + (allSel ? ' checked' : '') + '></th><th style="cursor:pointer;" onclick="leanSortBy(\'name\')">进程' + leanArrow('name') + '</th><th style="width:90px;cursor:pointer;" onclick="leanSortBy(\'mem\')">内存' + leanArrow('mem') + '</th><th style="width:150px;cursor:pointer;" onclick="leanSortBy(\'desc\')">简介' + leanArrow('desc') + '</th><th style="width:125px;cursor:pointer;" onclick="leanSortBy(\'start\')">启动时间' + leanArrow('start') + '</th><th style="width:210px;">网络限速</th><th style="width:60px;cursor:pointer;" onclick="leanSortBy(\'prot\')">保护' + leanArrow('prot') + '</th><th style="width:150px;cursor:pointer;" onclick="leanSortBy(\'ptime\')">保护时间' + leanArrow('ptime') + '</th></tr>';
+    var colg = '<colgroup><col style="width:26px"><col><col style="width:90px"><col style="width:150px"><col style="width:125px"><col style="width:210px"><col style="width:60px"><col style="width:150px"></colgroup>';
     var normals = [], backs = [];
     for (var li = 0; li < lrows.length; li++) { (BACKEND[lrows[li].base] ? backs : normals).push(lrows[li]); }
     document.getElementById('headbar').innerHTML =
@@ -992,8 +1166,10 @@ function render() {
       '<span class="tab" onclick="leanUndo()">撤销上一步</span>' +
       '<span class="tab" style="background:#fdecea;border:1px solid #e74c3c;color:#c0392b;" onclick="leanClean()">一键清理</span>' +
       '<span class="tab" onclick="leanAddProtect()">加保护(选中)</span>' +
-      '<span class="tab" onclick="leanUnlockAll()">解除全部(非系统)</span></div>' +
-      '<div class="shint" style="margin:0 0 8px;">在跑进程 ' + lrows.length + ' 个（按内存降序）。带「锁」=保护中、不可清；勾选非保护进程后可一键清理/加保护。</div>' +
+      '<span class="tab" onclick="leanUnlockAll()">解除全部(非系统)</span>' +
+      '<span class="tab" title="立即重画列表" onclick="refreshStates()">刷 新</span>' +
+      '<span id="leanstat" class="scanstate" style="margin-left:10px;"></span></div>' +
+      '<div class="shint" style="margin:0 0 8px;">在跑进程 ' + lrows.length + ' 个（不含系统，按内存降序）；系统进程 ' + sysRows.length + ' 个单列在最下。带「锁」=保护中、不可清；勾选非保护进程后可一键清理/加保护。「网络限速」=系统 QoS 限该程序上传带宽（下载限不了，系统限制），点已限的解除。</div>' +
       '<table class="stable" style="table-layout:fixed;width:100%;">' + colg + headTr + '</table>';
     var lh = '<div class="panel">';
     lh += '<table class="stable" style="table-layout:fixed;width:100%;">' + colg;
@@ -1002,7 +1178,14 @@ function render() {
     lh += '<div class="shint" style="margin:12px 0 6px;">后端 / 控制台进程（cmd、conhost、powershell、wscript；一键选中不包含，需清请单独勾选）</div>';
     lh += '<table class="stable" style="table-layout:fixed;">' + colg;
     for (li = 0; li < backs.length; li++) lh += leanTr(backs[li]);
-    lh += '</table></div>';
+    lh += '</table>';
+    if (sysRows.length) {
+      lh += '<div class="shint" style="margin:12px 0 6px;">系统进程（Windows 必用，独立模块放最下；不参与排序、不参与一键清理、不开放限速）</div>';
+      lh += '<table class="stable" style="table-layout:fixed;">' + colg;
+      for (li = 0; li < sysRows.length; li++) lh += leanTr(sysRows[li]);
+      lh += '</table>';
+    }
+    lh += '</div>';
     document.getElementById('inner').innerHTML = lh;
     fitList();
     return;
@@ -1271,6 +1454,7 @@ window.onload = function () {
   setInterval(tickScan, 1000);
   resizeTo(1360, 1000);
   moveTo(Math.max(0, (screen.width - 1360) / 2), Math.max(0, (screen.height - 1000) / 2));
+  document.onclick = function () { if (pillOpen) { pillOpen = ''; render(); } };
 };
 
 window.onbeforeunload = function () {
@@ -1299,6 +1483,17 @@ window.onbeforeunload = function () {
       <span class="lm-btn2" onclick="leanCleanDo('careful')">三思后行</span>
     </div>
     <div style="text-align:center;margin-top:16px;"><span class="lm-cancel" onclick="leanCleanCancel()">取消</span></div>
+  </div>
+</div>
+<div id="limMask" style="display:none;position:absolute;left:0;top:0;width:100%;height:100%;background:rgba(30,60,55,.45);z-index:99;">
+  <div class="lm-card">
+    <div class="lm-title" id="limTitle">设置上传限速</div>
+    <div class="lm-sub" id="limSub"></div>
+    <div id="limRow" style="text-align:center;"><input id="limInput" type="text" onkeydown="if(window.event.keyCode==13)limOk();"></div>
+    <div style="text-align:center;margin-top:16px;">
+      <span class="lm-btn1" onclick="limOk()">确 定</span>
+      <span class="lm-cancel" style="margin-left:14px;" onclick="limClose()">取消</span>
+    </div>
   </div>
 </div>
 <div id="list"><div id="inner"></div></div>
