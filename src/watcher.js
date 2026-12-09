@@ -4,8 +4,7 @@
 // own pid into _menuwatch.pid. no Exec anywhere = no console flash.
 var sh = new ActiveXObject('WScript.Shell');
 var fso = new ActiveXObject('Scripting.FileSystemObject');
-var SELF = WScript.ScriptFullName;
-var DIR = SELF.substring(0, SELF.lastIndexOf('\\') + 1);
+var DIR = SELF.substring(0, SELF.lastIndexOf('\\') + 1);
 var OUT = DIR + '_menuwatch.csv';
 var PIDF = DIR + '_menuwatch.pid';
 
